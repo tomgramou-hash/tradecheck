@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TradeCheck Pro — Journal &amp; Checklist de Trading</title>
+
+  <!-- PWA & Mobile Meta Tags -->
+  <meta name="theme-color" content="#09090b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TradeCheck Pro" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M19 33l9 9 17-19' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M19 33l9 9 17-19' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .nav-tab.active {
+      background-color: #18181b;
+      color: #ffffff;
+      border-color: #3f3f46;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .apple-glass {
+      background: rgba(24, 24, 27, 0.72);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+    }
+
+    .apple-day-btn {
+      transition: transform 0.14s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .apple-day-btn:active { transform: scale(0.96); }
+
+    @keyframes toastIn {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .toast-in { animation: toastIn 0.2s ease-out forwards; }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] { -moz-appearance: textfield; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-zinc-950 text-zinc-100 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- ==================== EN-TÊTE FIXE ==================== -->
+  <header class="sticky top-0 z-40 border-b border-zinc-800/90 bg-zinc-950/90 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between py-3 gap-3">
+        <!-- Logo & Titre -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/50 border border-emerald-400/20">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-base font-bold tracking-tight text-white flex items-center gap-2">
+                TradeCheck <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/25">PRO</span>
+              </h1>
+              <p class="text-[11px] text-zinc-400 hidden sm:block">Journal &amp; Checklist Multi-Comptes</p>
+            </div>
+          </div>
+
+          <!-- Badge état sauvegarde (mobile) -->
+          <span id="autosave-badge-mobile" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Sauvegarde auto
+          </span>
+        </div>
+
+        <!-- Navigation par onglets (5 onglets) -->
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-0.5 lg:pb-0" aria-label="Navigation principale">
+          <button type="button" data-tab="trade" class="nav-tab active flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 whitespace-nowrap transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            Nouveau Trade
+          </button>
+          <button type="button" data-tab="calendar" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 whitespace-nowrap transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Calendrier
+          </button>
+          <button type="button" data-tab="journal" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 whitespace-nowrap transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Journal
+            <span id="badge-trade-count" class="ml-0.5 text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700">0</span>
+          </button>
+          <button type="button" data-tab="stats" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 whitespace-nowrap transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            Statistiques
+          </button>
+          <button type="button" data-tab="settings" class="nav-tab flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 whitespace-nowrap transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Paramètres
+          </button>
+        </nav>
+
+        <!-- Sélecteur global de compte actif + Badge sauvegarde auto -->
+        <div class="flex flex-wrap items-center justify-between lg:justify-end gap-2.5">
+          <span id="autosave-badge" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25" title="Double sauvegarde automatique localStorage + IndexedDB">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Sauvegarde auto
+          </span>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <span class="text-[10px] uppercase tracking-wider text-zinc-500 font-semibold shrink-0">Compte :</span>
+            <select id="global-account-filter" class="flex-1 sm:flex-none px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-xs font-medium text-white outline-none cursor-pointer hover:border-emerald-500/50 transition-colors"></select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ONGLET 1 : NOUVEAU TRADE & CHECKLIST -->
+    <section id="tab-trade" class="tab-panel">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Colonne gauche : Checklist interactive -->
+        <div class="lg:col-span-7 bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/20">
+          <div class="p-5 border-b border-zinc-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+              <div>
+                <h2 class="text-base font-semibold text-white">Checklist de confirmations</h2>
+                <p class="text-xs text-zinc-400 mt-0.5">Cochez vos critères avant d'entrer en position. Ils seront liés au trade.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="btn-check-all" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 transition-colors">Tout cocher</button>
+                <button type="button" id="btn-uncheck-all" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700 transition-colors">Décocher</button>
+                <button type="button" onclick="switchTab('settings')" class="px-2.5 py-1.5 text-xs font-medium rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 transition-colors">Éditer</button>
+              </div>
+            </div>
+
+            <div class="bg-zinc-950/70 rounded-xl p-3.5 border border-zinc-800/80">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-medium text-zinc-400">Score de validation</span>
+                <div class="flex items-center gap-2">
+                  <span id="confluence-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400">En attente</span>
+                  <span id="confluence-pct" class="font-mono text-sm font-bold text-white">0%</span>
+                  <span id="confluence-text" class="font-mono text-xs text-zinc-400">(0/0)</span>
+                </div>
+              </div>
+              <div class="w-full h-2.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div id="confluence-bar" class="h-full bg-zinc-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="checklist-container" class="p-4 sm:p-5 space-y-2.5 max-h-[560px] overflow-y-auto"></div>
+        </div>
+
+        <!-- Colonne droite : Formulaire de saisie -->
+        <div class="lg:col-span-5 bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/20 lg:sticky lg:top-24">
+          <div class="p-5 border-b border-zinc-800/80">
+            <h2 class="text-base font-semibold text-white flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+              Nouveau Trade
+            </h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Sélectionnez le compte et validez vos données d'entrée.</p>
+          </div>
+
+          <form id="trade-form" class="p-5 space-y-4">
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-account" class="text-xs font-medium text-zinc-300">Compte cible</label>
+                <span id="selected-account-cap" class="text-[11px] font-mono text-emerald-400">Capital : —</span>
+              </div>
+              <select id="input-account" required class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-sm text-white outline-none cursor-pointer"></select>
+            </div>
+
+            <div>
+              <label for="input-asset" class="block text-xs font-medium text-zinc-300 mb-1.5">Paire / Actif</label>
+              <div class="flex flex-wrap gap-1.5 mb-2">
+                <button type="button" class="asset-quick px-2 py-1 rounded-lg text-[11px] font-mono bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700" data-asset="XAU/USD">XAU/USD</button>
+                <button type="button" class="asset-quick px-2 py-1 rounded-lg text-[11px] font-mono bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700" data-asset="US100">US100</button>
+                <button type="button" class="asset-quick px-2 py-1 rounded-lg text-[11px] font-mono bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700" data-asset="EUR/USD">EUR/USD</button>
+                <button type="button" class="asset-quick px-2 py-1 rounded-lg text-[11px] font-mono bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700" data-asset="BTC/USD">BTC/USD</button>
+              </div>
+              <input type="text" id="input-asset" required value="XAU/USD" placeholder="Ex: XAU/USD, US100, EUR/USD..." class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-sm font-mono text-white uppercase outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-zinc-300 mb-1.5">Sens du marché</label>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" id="btn-dir-long" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-400">▲ Achat</button>
+                <button type="button" id="btn-dir-short" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200">▼ Vente</button>
+              </div>
+              <input type="hidden" id="input-direction" value="LONG" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="input-date" class="block text-xs font-medium text-zinc-300 mb-1.5">Date</label>
+                <input type="date" id="input-date" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-xs font-mono text-white outline-none" />
+              </div>
+              <div>
+                <label for="input-time" class="block text-xs font-medium text-zinc-300 mb-1.5">Heure</label>
+                <input type="time" id="input-time" required class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-xs font-mono text-white outline-none" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="input-sl-money" class="block text-xs font-medium text-zinc-300 mb-1.5">SL en argent (<span id="form-currency-label">$</span>)</label>
+                <input type="number" id="input-sl-money" step="0.01" min="0" required value="100" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-rose-500 text-sm font-mono text-white outline-none" />
+              </div>
+              <div>
+                <label for="input-sl-pips" class="block text-xs font-medium text-zinc-300 mb-1.5">SL en pips</label>
+                <input type="number" id="input-sl-pips" step="0.1" min="0" required value="15" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-500 text-sm font-mono text-white outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-rr" class="text-xs font-medium text-zinc-300">Risk / Reward (R:R)</label>
+                <span class="text-[11px] font-mono text-zinc-400">Risque : <strong id="calc-risk-pct" class="text-rose-400">1.00%</strong></span>
+              </div>
+              <div class="flex gap-2 mb-2">
+                <button type="button" class="rr-quick flex-1 py-1 rounded-lg text-xs font-mono bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700" data-rr="1.5">1:1.5</button>
+                <button type="button" class="rr-quick flex-1 py-1 rounded-lg text-xs font-mono bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700" data-rr="2">1:2</button>
+                <button type="button" class="rr-quick flex-1 py-1 rounded-lg text-xs font-mono bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700" data-rr="2.5">1:2.5</button>
+                <button type="button" class="rr-quick flex-1 py-1 rounded-lg text-xs font-mono bg-zinc-800 hover:bg-zinc-700 text-zinc-300 border border-zinc-700" data-rr="3">1:3</button>
+              </div>
+              <input type="number" id="input-rr" step="0.1" min="0.1" required value="2" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-blue-500 text-sm font-mono text-white outline-none" />
+
+              <div class="mt-2.5 grid grid-cols-2 gap-2 p-3 rounded-xl bg-zinc-950/80 border border-zinc-800/80">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">Gain potentiel (TP)</span>
+                  <span id="calc-tp-money" class="font-mono text-sm font-bold text-emerald-400">+200,00 $</span>
+                </div>
+                <div class="text-right">
+                  <span class="block text-[10px] uppercase tracking-wider text-zinc-500 font-semibold">% du compte</span>
+                  <span id="calc-tp-pct" class="font-mono text-sm font-bold text-emerald-400">+2.00 %</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="input-status" class="block text-xs font-medium text-zinc-300 mb-1.5">Statut</label>
+                <select id="input-status" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-xs font-medium text-white outline-none cursor-pointer">
+                  <option value="OPEN">En cours</option>
+                  <option value="WIN">Gain</option>
+                  <option value="LOSS">Perte</option>
+                  <option value="BE">Breakeven</option>
+                </select>
+              </div>
+              <div>
+                <label for="input-pnl" class="block text-xs font-medium text-zinc-300 mb-1.5">P&amp;L réel (<span id="form-pnl-currency">$</span>)</label>
+                <input type="number" id="input-pnl" step="0.01" placeholder="Auto selon statut" class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-sm font-mono text-white outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="input-notes" class="block text-xs font-medium text-zinc-300 mb-1.5">Notes</label>
+              <textarea id="input-notes" rows="2" placeholder="Contexte, exécution, psychologie..." class="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-500 text-xs text-zinc-200 placeholder-zinc-600 outline-none resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-950/60 border border-emerald-400/20 flex items-center justify-center gap-2 transition-all">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+              Enregistrer le trade
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : CALENDRIER P&L (STYLE APPLE CALENDAR) -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-5">
+      <!-- 4 cartes KPI -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="apple-glass border border-zinc-800/80 rounded-2xl px-4 py-3.5">
+          <div class="flex items-center justify-between">
+            <span id="cal-kpi-day-label" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Journée</span>
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          </div>
+          <div id="cal-kpi-day-money" class="mt-1.5 font-mono text-lg sm:text-xl font-bold text-white">0,00 $</div>
+          <div id="cal-kpi-day-pct" class="font-mono text-[11px] text-zinc-400">0.00 %</div>
+        </div>
+
+        <div class="apple-glass border border-zinc-800/80 rounded-2xl px-4 py-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Semaine</span>
+            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+          </div>
+          <div id="cal-kpi-week-money" class="mt-1.5 font-mono text-lg sm:text-xl font-bold text-white">0,00 $</div>
+          <div id="cal-kpi-week-pct" class="font-mono text-[11px] text-zinc-400">0.00 %</div>
+        </div>
+
+        <div class="apple-glass border border-zinc-800/80 rounded-2xl px-4 py-3.5">
+          <div class="flex items-center justify-between">
+            <span id="cal-kpi-month-label" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Mois</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          </div>
+          <div id="cal-kpi-month-money" class="mt-1.5 font-mono text-lg sm:text-xl font-bold text-white">0,00 $</div>
+          <div id="cal-kpi-month-pct" class="font-mono text-[11px] text-zinc-400">0.00 %</div>
+        </div>
+
+        <div class="apple-glass border border-zinc-800/80 rounded-2xl px-4 py-3.5">
+          <div class="flex items-center justify-between">
+            <span id="cal-kpi-year-label" class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Année</span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          </div>
+          <div id="cal-kpi-year-money" class="mt-1.5 font-mono text-lg sm:text-xl font-bold text-white">0,00 $</div>
+          <div id="cal-kpi-year-pct" class="font-mono text-[11px] text-zinc-400">0.00 %</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+        <!-- Grille mensuelle -->
+        <div class="xl:col-span-8 apple-glass border border-zinc-800/80 rounded-3xl p-4 sm:p-6 shadow-2xl shadow-black/30">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 id="cal-month-title" class="text-2xl sm:text-3xl font-bold tracking-tight text-white capitalize"></h2>
+              <p id="cal-capital-badge" class="text-xs font-mono text-zinc-400 mt-0.5"></p>
+            </div>
+
+            <div class="inline-flex items-center p-1 rounded-full bg-zinc-950/90 border border-zinc-800">
+              <button type="button" id="cal-prev-month" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-300 hover:bg-zinc-800 transition-colors" title="Mois précédent">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <button type="button" id="cal-today-btn" class="px-3.5 h-8 rounded-full text-xs font-semibold text-rose-400 hover:bg-zinc-800 transition-colors">Aujourd'hui</button>
+              <button type="button" id="cal-next-month" class="w-8 h-8 rounded-full flex items-center justify-center text-zinc-300 hover:bg-zinc-800 transition-colors" title="Mois suivant">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1.5 sm:gap-2 mb-2 text-center text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+            <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+          </div>
+
+          <div id="calendar-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <!-- Panneau détail du jour -->
+        <div class="xl:col-span-4 apple-glass border border-zinc-800/80 rounded-3xl p-5 shadow-2xl shadow-black/30 xl:sticky xl:top-24">
+          <div class="flex items-center justify-between pb-3.5 border-b border-zinc-800/80">
+            <div>
+              <span class="text-[10px] font-semibold uppercase tracking-widest text-rose-400">Détail du jour</span>
+              <h3 id="cal-agenda-title" class="text-base font-bold text-white capitalize mt-0.5"></h3>
+            </div>
+            <div id="cal-agenda-summary" class="text-right font-mono"></div>
+          </div>
+          <div id="cal-agenda-list" class="mt-4 space-y-2.5 max-h-[480px] overflow-y-auto pr-0.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : JOURNAL -->
+    <section id="tab-journal" class="tab-panel hidden space-y-5">
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <input type="text" id="filter-asset" placeholder="Rechercher un actif..." class="px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-600 text-xs text-white placeholder-zinc-500 outline-none w-44" />
+          <select id="filter-direction" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 outline-none cursor-pointer">
+            <option value="ALL">Tous les sens</option>
+            <option value="LONG">Achat</option>
+            <option value="SHORT">Vente</option>
+          </select>
+          <select id="filter-status" class="px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 outline-none cursor-pointer">
+            <option value="ALL">Tous les statuts</option>
+            <option value="OPEN">En cours</option>
+            <option value="WIN">Gain</option>
+            <option value="LOSS">Perte</option>
+            <option value="BE">Breakeven</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-export-csv" class="flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium border border-zinc-700 transition-colors">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Exporter CSV
+        </button>
+      </div>
+
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-zinc-800 bg-zinc-950/60 text-[11px] uppercase tracking-wider text-zinc-500">
+                <th class="py-3 px-4 font-semibold">Date &amp; Heure</th>
+                <th class="py-3 px-4 font-semibold">Compte</th>
+                <th class="py-3 px-4 font-semibold">Actif</th>
+                <th class="py-3 px-4 font-semibold">Sens</th>
+                <th class="py-3 px-4 font-semibold">SL ($ / pips)</th>
+                <th class="py-3 px-4 font-semibold">R:R</th>
+                <th class="py-3 px-4 font-semibold">Confirmations</th>
+                <th class="py-3 px-4 font-semibold">Statut</th>
+                <th class="py-3 px-4 font-semibold text-right">P&amp;L ($ / %)</th>
+                <th class="py-3 px-4 font-semibold text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="journal-tbody" class="divide-y divide-zinc-800/70 text-xs"></tbody>
+          </table>
+        </div>
+        <div id="journal-empty" class="hidden py-12 text-center text-sm text-zinc-500">Aucun trade ne correspond à vos filtres.</div>
+      </div>
+    </section>
+
+    <!-- ONGLET 4 : STATISTIQUES -->
+    <section id="tab-stats" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+          <span class="text-xs font-medium text-zinc-400">Nombre de trades</span>
+          <div id="stat-count" class="mt-2 font-mono text-2xl font-bold text-white">0</div>
+          <div id="stat-breakdown" class="mt-1 text-[11px] text-zinc-500">0 Gain · 0 Perte · 0 BE</div>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+          <span class="text-xs font-medium text-zinc-400">Winrate</span>
+          <div id="stat-winrate" class="mt-2 font-mono text-2xl font-bold text-emerald-400">0%</div>
+          <div class="mt-1 text-[11px] text-zinc-500">Hors en cours &amp; BE</div>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+          <span class="text-xs font-medium text-zinc-400">Profit Factor</span>
+          <div id="stat-pf" class="mt-2 font-mono text-2xl font-bold text-blue-400">0.00</div>
+          <div class="mt-1 text-[11px] text-zinc-500">Gains bruts / Pertes brutes</div>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+          <span class="text-xs font-medium text-zinc-400">P&amp;L Total</span>
+          <div id="stat-pnl" class="mt-2 font-mono text-2xl font-bold text-white">0,00 $</div>
+          <div id="stat-pnl-pct" class="mt-1 font-mono text-[11px] text-zinc-500">0.00 %</div>
+        </div>
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-4">
+          <span class="text-xs font-medium text-zinc-400">R:R Moyen</span>
+          <div id="stat-rr" class="mt-2 font-mono text-2xl font-bold text-amber-400">1 : 0.0</div>
+          <div class="mt-1 text-[11px] text-zinc-500">Moyenne prévue</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white">Top Confirmations les plus rentables</h3>
+          <p class="text-xs text-zinc-400 mt-0.5 mb-4">Taux de réussite (Winrate) et P&amp;L généré pour chaque critère.</p>
+          <div id="stat-top-confirmations" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
+          <h3 class="text-sm font-semibold text-white">Achat vs Vente</h3>
+          <p class="text-xs text-zinc-400 mt-0.5 mb-4">Comparaison des performances selon le sens du marché.</p>
+          <div id="stat-directions" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 5 : PARAMÈTRES (COMPTES, CHECKLIST, SAUVEGARDE JSON) -->
+    <section id="tab-settings" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+        <!-- Multi-comptes -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/20">
+          <div class="p-5 border-b border-zinc-800/80">
+            <h2 class="text-base font-semibold text-white">Gestion multi-comptes</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">Créez, modifiez ou supprimez vos comptes de trading.</p>
+          </div>
+          <form id="account-form" class="p-5 border-b border-zinc-800/80 bg-zinc-950/40 space-y-2.5">
+            <input type="hidden" id="edit-acc-id" value="" />
+            <label id="account-form-label" class="block text-xs font-medium text-zinc-300">Nouveau compte</label>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input type="text" id="acc-name" required placeholder="Nom (ex: Funded 50k)" class="sm:col-span-5 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-xs text-white placeholder-zinc-600 outline-none" />
+              <input type="number" id="acc-size" step="0.01" min="1" required placeholder="Capital" class="sm:col-span-3 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-xs font-mono text-white placeholder-zinc-600 outline-none" />
+              <select id="acc-currency" class="sm:col-span-2 px-2 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white outline-none cursor-pointer">
+                <option value="$">$</option>
+                <option value="€">€</option>
+              </select>
+              <button type="submit" id="acc-submit-btn" class="sm:col-span-2 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">Créer</button>
+            </div>
+            <button type="button" id="acc-cancel-edit" class="hidden text-xs text-zinc-400 hover:text-white underline">Annuler la modification</button>
+          </form>
+          <div id="accounts-list" class="p-5 space-y-2.5"></div>
+        </div>
+
+        <!-- Édition Checklist -->
+        <div class="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-xl shadow-black/20">
+          <div class="p-5 border-b border-zinc-800/80 flex items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-semibold text-white">Édition de la Checklist</h2>
+              <p class="text-xs text-zinc-400 mt-0.5">Ajoutez ou supprimez les confirmations de votre plan.</p>
+            </div>
+            <button type="button" id="btn-reset-checklist" class="px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-300 border border-zinc-700">Défaut</button>
+          </div>
+          <form id="add-conf-form" class="p-5 border-b border-zinc-800/80 bg-zinc-950/40 space-y-2.5">
+            <label for="new-conf-label" class="block text-xs font-medium text-zinc-300">Nouvelle confirmation</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="new-conf-label" required placeholder="Ex: Alignement tendance HTF..." class="flex-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-xs text-white placeholder-zinc-600 outline-none" />
+              <input type="text" id="new-conf-tag" placeholder="Tag (ex: HTF)" class="sm:w-28 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 focus:border-emerald-500 text-xs text-white placeholder-zinc-600 outline-none" />
+              <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors">Ajouter</button>
+            </div>
+          </form>
+          <div id="manage-conf-list" class="p-5 space-y-2.5 max-h-[480px] overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- Sauvegarde & Restauration JSON -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-sm font-semibold text-white">Sauvegarde &amp; Restauration</h3>
+          <p class="text-xs text-zinc-400 mt-0.5">Double persistance automatique active (localStorage + IndexedDB). Exportez ou importez une copie JSON à tout moment.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button type="button" id="btn-export-json" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors">Exporter JSON</button>
+          <button type="button" id="btn-import-json" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition-colors">Importer JSON</button>
+          <button type="button" id="btn-load-demo" class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-medium text-zinc-200 border border-zinc-700">Données démo</button>
+          <button type="button" id="btn-reset-all" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-xs font-semibold text-rose-400 border border-rose-500/30">Tout effacer</button>
+        </div>
+      </div>
+      <input type="file" id="input-import-json" accept="application/json,.json" class="hidden" />
+    </section>
+  </main>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const LS_KEY = 'tradecheck_pro_state_v1';
+      const IDB_NAME = 'tradecheck_db';
+      const IDB_STORE = 'state';
+      const IDB_KEY = 'app_state';
+
+      const DEFAULT_CHECKLIST = [
+        { id: 'c1', label: 'Zone S&D / Order Flow', tag: 'Zone' },
+        { id: 'c2', label: 'FVG validé', tag: 'Imbalance' },
+        { id: 'c3', label: 'Retracement ≥ 50%', tag: 'Fib' },
+        { id: 'c4', label: 'Prise de liquidité', tag: 'Liquidité' },
+        { id: 'c5', label: 'Alignement tendance HTF', tag: 'HTF' },
+        { id: 'c6', label: 'News vérifiées', tag: 'Macro' },
+      ];
+
+      let accounts = [];
+      let trades = [];
+      let checklist = [];
+      let checkedIds = new Set();
+      let globalFilter = 'ALL';
+      let calDate = new Date();
+      let selectedCalDay = todayStr();
+
+      function todayStr() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      function nowTimeStr() {
+        const d = new Date();
+        return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+      }
+      function offsetDate(daysAgo) {
+        const now = new Date();
+        const d = new Date(now.getFullYear(), now.getMonth(), Math.max(1, now.getDate() - daysAgo));
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function buildDemoState() {
+        return {
+          accounts: [
+            { id: 'acc_main', name: 'Compte Principal', size: 10000, currency: '$' },
+            { id: 'acc_funded', name: 'Funded 100k', size: 100000, currency: '€' },
+          ],
+          checklist: DEFAULT_CHECKLIST.map((c) => ({ ...c })),
+          globalFilter: 'ALL',
+          trades: [
+            {
+              id: 'tr_demo_1', accountId: 'acc_main', asset: 'XAU/USD', direction: 'LONG',
+              date: todayStr(), time: '09:45', slMoney: 100, slPips: 18, rr: 2.5, status: 'WIN', pnl: 250,
+              confirmations: ['Zone S&D / Order Flow', 'FVG validé', 'Prise de liquidité', 'Alignement tendance HTF'],
+              notes: 'Entrée sur retracement M5 après prise de liquidité session asiatique.',
+            },
+            {
+              id: 'tr_demo_2', accountId: 'acc_funded', asset: 'US100', direction: 'SHORT',
+              date: offsetDate(1), time: '15:35', slMoney: 500, slPips: 25, rr: 2, status: 'WIN', pnl: 1000,
+              confirmations: ['Zone S&D / Order Flow', 'Retracement ≥ 50%', 'News vérifiées'],
+              notes: 'Rejection propre sur l’ouverture US.',
+            },
+            {
+              id: 'tr_demo_3', accountId: 'acc_main', asset: 'EUR/USD', direction: 'LONG',
+              date: offsetDate(2), time: '10:15', slMoney: 100, slPips: 12, rr: 2, status: 'LOSS', pnl: -100,
+              confirmations: ['FVG validé', 'News vérifiées'],
+              notes: 'SL touché avant le mouvement haussier.',
+            },
+            {
+              id: 'tr_demo_4', accountId: 'acc_funded', asset: 'XAU/USD', direction: 'LONG',
+              date: offsetDate(4), time: '14:20', slMoney: 500, slPips: 20, rr: 3, status: 'WIN', pnl: 1500,
+              confirmations: ['Zone S&D / Order Flow', 'FVG validé', 'Retracement ≥ 50%', 'Prise de liquidité', 'Alignement tendance HTF', 'News vérifiées'],
+              notes: 'Setup A+ complet.',
+            },
+          ],
+        };
+      }
+
+      // ---- INDEXED DB HELPER ----
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!('indexedDB' in window)) return reject(new Error('IndexedDB non disponible'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function idbWrite(data) {
+        const db = await openIDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(data, IDB_KEY);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      async function idbRead() {
+        const db = await openIDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function setAutosaveBadge(ok, label) {
+        const text = label || (ok ? 'Sauvegarde auto' : 'Stockage bloqué');
+        const cls = ok
+          ? 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/25'
+          : 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-400 border border-amber-500/30';
+        const dot = ok ? 'bg-emerald-400' : 'bg-amber-400';
+
+        const b1 = document.getElementById('autosave-badge');
+        const b2 = document.getElementById('autosave-badge-mobile');
+        if (b1) { b1.className = 'hidden lg:' + cls; b1.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot}"></span>${text}`; }
+        if (b2) { b2.className = 'lg:hidden ' + cls; b2.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dot}"></span>${text}`; }
+      }
+
+      function getStateSnapshot() {
+        return { accounts, trades, checklist, globalFilter, updatedAt: new Date().toISOString() };
+      }
+
+      function applyState(state) {
+        accounts = Array.isArray(state.accounts) && state.accounts.length ? state.accounts : buildDemoState().accounts;
+        trades = Array.isArray(state.trades) ? state.trades : [];
+        checklist = Array.isArray(state.checklist) && state.checklist.length ? state.checklist : DEFAULT_CHECKLIST.map((c) => ({ ...c }));
+        globalFilter = state.globalFilter && (state.globalFilter === 'ALL' || accounts.some((a) => a.id === state.globalFilter)) ? state.globalFilter : 'ALL';
+      }
+
+      async function saveAll() {
+        const snap = getStateSnapshot();
+        let lsOk = false;
+        let idbOk = false;
+        try {
+          localStorage.setItem(LS_KEY, JSON.stringify(snap));
+          lsOk = true;
+        } catch (err) {
+          console.warn('localStorage indisponible:', err);
+        }
+        try {
+          await idbWrite(snap);
+          idbOk = true;
+        } catch (err) {
+          console.warn('IndexedDB indisponible:', err);
+        }
+        setAutosaveBadge(lsOk || idbOk);
+      }
+
+      async function loadInitialState() {
+        let loaded = null;
+        try {
+          const raw = localStorage.getItem(LS_KEY);
+          if (raw) loaded = JSON.parse(raw);
+        } catch (err) {
+          console.warn('Erreur lecture localStorage:', err);
+        }
+
+        if (!loaded) {
+          try {
+            const fromIdb = await idbRead();
+            if (fromIdb) {
+              loaded = fromIdb;
+              try { localStorage.setItem(LS_KEY, JSON.stringify(fromIdb)); } catch (_) {}
+            }
+          } catch (err) {
+            console.warn('Erreur lecture IndexedDB:', err);
+          }
+        }
+
+        if (loaded) {
+          applyState(loaded);
+          setAutosaveBadge(true);
+        } else {
+          applyState(buildDemoState());
+          await saveAll();
+        }
+      }
+
+      // ---- UTILITAIRES ----
+      function esc(str) {
+        const d = document.createElement('div');
+        d.textContent = str == null ? '' : String(str);
+        return d.innerHTML;
+      }
+      function getAccount(id) {
+        return accounts.find((a) => a.id === id) || accounts[0] || { id: 'none', name: 'Compte', size: 10000, currency: '$' };
+      }
+      function getRefCapital() {
+        if (globalFilter === 'ALL') return accounts.reduce((s, a) => s + (Number(a.size) || 0), 0) || 1;
+        return Number(getAccount(globalFilter).size) || 1;
+      }
+      function getRefCurrency() {
+        if (globalFilter === 'ALL') return accounts[0] ? accounts[0].currency : '$';
+        return getAccount(globalFilter).currency || '$';
+      }
+      function getFilteredTrades() {
+        return globalFilter === 'ALL' ? trades : trades.filter((t) => t.accountId === globalFilter);
+      }
+      function fmtMoney(val, cur = '$', signed = false) {
+        const n = Number(val) || 0;
+        const sign = signed && n > 0 ? '+' : '';
+        return `${sign}${n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${cur}`;
+      }
+      function fmtPct(val) {
+        const n = Number(val) || 0;
+        const sign = n > 0 ? '+' : '';
+        return `${sign}${n.toFixed(2)} %`;
+      }
+      function toast(msg, type = 'success') {
+        const c = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const cls = type === 'error'
+          ? 'bg-zinc-900 border-rose-500/40 text-rose-300'
+          : type === 'info'
+          ? 'bg-zinc-900 border-blue-500/40 text-blue-300'
+          : 'bg-zinc-900 border-emerald-500/40 text-emerald-300';
+        el.className = `pointer-events-auto toast-in px-4 py-3 rounded-xl border shadow-xl text-xs font-medium ${cls}`;
+        el.textContent = msg;
+        c.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+
+      // ---- NAVIGATION ----
+      window.switchTab = function (name) {
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        const target = document.getElementById(`tab-${name}`);
+        if (target) target.classList.remove('hidden');
+        document.querySelectorAll('.nav-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
+        if (name === 'calendar') renderCalendar();
+        if (name === 'journal') renderJournal();
+        if (name === 'stats') renderStats();
+        if (name === 'settings') { renderAccounts(); renderManageChecklist(); }
+      };
+
+      function syncAccountSelectors() {
+        const gSel = document.getElementById('global-account-filter');
+        const fSel = document.getElementById('input-account');
+        const opts = accounts.map((a) => `<option value="${esc(a.id)}">${esc(a.name)} (${fmtMoney(a.size, a.currency)})</option>`).join('');
+        gSel.innerHTML = `<option value="ALL">Tous les comptes</option>${opts}`;
+        gSel.value = globalFilter;
+
+        const prevForm = fSel.value;
+        fSel.innerHTML = opts;
+        if (globalFilter !== 'ALL' && accounts.some((a) => a.id === globalFilter)) fSel.value = globalFilter;
+        else if (accounts.some((a) => a.id === prevForm)) fSel.value = prevForm;
+
+        updateFormCalculations();
+        document.getElementById('badge-trade-count').textContent = getFilteredTrades().length;
+      }
+
+      function updateFormCalculations() {
+        const acc = getAccount(document.getElementById('input-account').value);
+        const cur = acc.currency || '$';
+        const cap = Number(acc.size) || 1;
+        const sl = parseFloat(document.getElementById('input-sl-money').value) || 0;
+        const rr = parseFloat(document.getElementById('input-rr').value) || 0;
+        const tpMoney = sl * rr;
+        document.getElementById('selected-account-cap').textContent = `Capital : ${fmtMoney(cap, cur)}`;
+        document.getElementById('form-currency-label').textContent = cur;
+        document.getElementById('form-pnl-currency').textContent = cur;
+        document.getElementById('calc-risk-pct').textContent = `${((sl / cap) * 100).toFixed(2)}%`;
+        document.getElementById('calc-tp-money').textContent = fmtMoney(tpMoney, cur, true);
+        document.getElementById('calc-tp-pct').textContent = fmtPct((tpMoney / cap) * 100);
+      }
+
+      function prefillPnLByStatus() {
+        const status = document.getElementById('input-status').value;
+        const sl = parseFloat(document.getElementById('input-sl-money').value) || 0;
+        const rr = parseFloat(document.getElementById('input-rr').value) || 0;
+        const pnlEl = document.getElementById('input-pnl');
+        if (status === 'WIN') pnlEl.value = (sl * rr).toFixed(2);
+        else if (status === 'LOSS') pnlEl.value = (-sl).toFixed(2);
+        else if (status === 'BE') pnlEl.value = '0';
+        else pnlEl.value = '';
+      }
+
+      // ---- CHECKLIST ----
+      function renderChecklist() {
+        const container = document.getElementById('checklist-container');
+        if (checklist.length === 0) {
+          container.innerHTML = `<div class="text-center py-8 text-xs text-zinc-500">Aucun critère configuré. Ajoutez-en dans Paramètres.</div>`;
+        } else {
+          container.innerHTML = checklist.map((item) => {
+            const on = checkedIds.has(item.id);
+            return `
+            <button type="button" data-cid="${esc(item.id)}" class="w-full text-left flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all ${on ? 'bg-emerald-500/10 border-emerald-500/40 text-white' : 'bg-zinc-950/60 border-zinc-800 hover:border-zinc-700 text-zinc-300'}">
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${on ? 'bg-emerald-500 border-emerald-500 text-zinc-950' : 'bg-zinc-900 border-zinc-700 text-transparent'}">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                </div>
+                <span class="text-xs sm:text-sm font-medium">${esc(item.label)}</span>
+              </div>
+              ${item.tag ? `<span class="text-[10px] px-2 py-0.5 rounded border shrink-0 ${on ? 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300' : 'bg-zinc-900 border-zinc-800 text-zinc-500'}">${esc(item.tag)}</span>` : ''}
+            </button>`;
+          }).join('');
+
+          container.querySelectorAll('[data-cid]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const id = b.dataset.cid;
+              if (checkedIds.has(id)) checkedIds.delete(id);
+              else checkedIds.add(id);
+              renderChecklist();
+            });
+          });
+        }
+
+        const total = checklist.length;
+        const done = checklist.filter((c) => checkedIds.has(c.id)).length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById('confluence-pct').textContent = `${pct}%`;
+        document.getElementById('confluence-text').textContent = `(${done}/${total})`;
+        const bar = document.getElementById('confluence-bar');
+        const badge = document.getElementById('confluence-badge');
+        bar.style.width = `${pct}%`;
+        if (done === 0) {
+          bar.className = 'h-full bg-zinc-600 rounded-full transition-all';
+          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400';
+          badge.textContent = 'En attente';
+        } else if (pct < 50) {
+          bar.className = 'h-full bg-rose-500 rounded-full transition-all';
+          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-400';
+          badge.textContent = 'Faible';
+        } else if (pct < 80) {
+          bar.className = 'h-full bg-amber-500 rounded-full transition-all';
+          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400';
+          badge.textContent = 'Correcte';
+        } else {
+          bar.className = 'h-full bg-emerald-500 rounded-full transition-all';
+          badge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400';
+          badge.textContent = pct === 100 ? 'A+ Validé' : 'Forte';
+        }
+      }
+
+      // ---- CALENDRIER P&L ----
+      function setKpi(moneyEl, pctEl, val, cap, cur) {
+        const pct = cap > 0 ? (val / cap) * 100 : 0;
+        moneyEl.textContent = fmtMoney(val, cur, true);
+        pctEl.textContent = fmtPct(pct);
+        if (val > 0) {
+          moneyEl.className = 'mt-1.5 font-mono text-lg sm:text-xl font-bold text-emerald-400';
+          pctEl.className = 'font-mono text-[11px] text-emerald-400/80';
+        } else if (val < 0) {
+          moneyEl.className = 'mt-1.5 font-mono text-lg sm:text-xl font-bold text-rose-400';
+          pctEl.className = 'font-mono text-[11px] text-rose-400/80';
+        } else {
+          moneyEl.className = 'mt-1.5 font-mono text-lg sm:text-xl font-bold text-white';
+          pctEl.className = 'font-mono text-[11px] text-zinc-500';
+        }
+      }
+
+      function renderCalendar() {
+        const cap = getRefCapital();
+        const cur = getRefCurrency();
+        const list = getFilteredTrades();
+
+        document.getElementById('cal-capital-badge').textContent =
+          `Capital : ${fmtMoney(cap, cur)} · ${globalFilter === 'ALL' ? 'Tous les comptes' : getAccount(globalFilter).name}`;
+
+        const year = calDate.getFullYear();
+        const month = calDate.getMonth();
+        document.getElementById('cal-month-title').textContent = calDate.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+        document.getElementById('cal-kpi-month-label').textContent = calDate.toLocaleDateString('fr-FR', { month: 'short' });
+        document.getElementById('cal-kpi-year-label').textContent = `Année ${year}`;
+
+        const activeDay = selectedCalDay || todayStr();
+        document.getElementById('cal-kpi-day-label').textContent =
+          activeDay === todayStr() ? "Journée" : `Jour ${activeDay.split('-').slice(1).reverse().join('/')}`;
+
+        const now = new Date();
+        const weekStart = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7));
+        const weekEnd = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + 6);
+        const wsStr = `${weekStart.getFullYear()}-${String(weekStart.getMonth() + 1).padStart(2, '0')}-${String(weekStart.getDate()).padStart(2, '0')}`;
+        const weStr = `${weekEnd.getFullYear()}-${String(weekEnd.getMonth() + 1).padStart(2, '0')}-${String(weekEnd.getDate()).padStart(2, '0')}`;
+
+        let pnlDay = 0, pnlWeek = 0, pnlMonth = 0, pnlYear = 0;
+        const dayMap = {};
+
+        list.forEach((t) => {
+          const pnl = Number(t.pnl) || 0;
+          if (t.date === activeDay) pnlDay += pnl;
+          if (t.date >= wsStr && t.date <= weStr) pnlWeek += pnl;
+          if (t.date.startsWith(`${year}-${String(month + 1).padStart(2, '0')}`)) pnlMonth += pnl;
+          if (t.date.startsWith(`${year}-`)) pnlYear += pnl;
+          if (!dayMap[t.date]) dayMap[t.date] = { pnl: 0, trades: [] };
+          dayMap[t.date].pnl += pnl;
+          dayMap[t.date].trades.push(t);
+        });
+
+        setKpi(document.getElementById('cal-kpi-day-money'), document.getElementById('cal-kpi-day-pct'), pnlDay, cap, cur);
+        setKpi(document.getElementById('cal-kpi-week-money'), document.getElementById('cal-kpi-week-pct'), pnlWeek, cap, cur);
+        setKpi(document.getElementById('cal-kpi-month-money'), document.getElementById('cal-kpi-month-pct'), pnlMonth, cap, cur);
+        setKpi(document.getElementById('cal-kpi-year-money'), document.getElementById('cal-kpi-year-pct'), pnlYear, cap, cur);
+
+        const firstDay = new Date(year, month, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const tStr = todayStr();
+
+        let html = '';
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div class="h-20 sm:h-24 rounded-2xl bg-zinc-950/25"></div>`;
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const info = dayMap[key];
+          const isToday = key === tStr;
+          const isSelected = key === selectedCalDay;
+
+          let surface = 'bg-zinc-950/45 border-zinc-800/60 hover:bg-zinc-900/80';
+          let pillHtml = '';
+          let dotsHtml = '';
+
+          if (info && info.trades.length > 0) {
+            const pct = (info.pnl / cap) * 100;
+            const dots = info.trades.slice(0, 4).map((tr) => {
+              const dotCol = tr.status === 'WIN' || Number(tr.pnl) > 0
+                ? 'bg-emerald-400'
+                : tr.status === 'LOSS' || Number(tr.pnl) < 0
+                ? 'bg-rose-400'
+                : 'bg-zinc-400';
+              return `<span class="w-1.5 h-1.5 rounded-full ${dotCol}"></span>`;
+            }).join('');
+            dotsHtml = `<div class="flex items-center gap-1">${dots}</div>`;
+
+            if (info.pnl > 0) {
+              surface = 'bg-emerald-500/10 border-emerald-500/30 hover:bg-emerald-500/15';
+              pillHtml = `
+                <div class="font-mono text-[10px] sm:text-[11px] font-semibold text-emerald-400 truncate">${fmtMoney(info.pnl, cur, true)}</div>
+                <div class="font-mono text-[9px] sm:text-[10px] text-emerald-300/80">${fmtPct(pct)}</div>`;
+            } else if (info.pnl < 0) {
+              surface = 'bg-rose-500/10 border-rose-500/30 hover:bg-rose-500/15';
+              pillHtml = `
+                <div class="font-mono text-[10px] sm:text-[11px] font-semibold text-rose-400 truncate">${fmtMoney(info.pnl, cur, true)}</div>
+                <div class="font-mono text-[9px] sm:text-[10px] text-rose-300/80">${fmtPct(pct)}</div>`;
+            } else {
+              surface = 'bg-zinc-800/40 border-zinc-700/70 hover:bg-zinc-800/70';
+              pillHtml = `<div class="font-mono text-[10px] text-zinc-400">BE</div>`;
+            }
+          }
+
+          const numBadge = isToday
+            ? 'w-7 h-7 rounded-full bg-rose-500 text-white font-bold flex items-center justify-center shadow-sm shadow-rose-500/40'
+            : isSelected
+            ? 'w-7 h-7 rounded-full bg-white text-zinc-950 font-bold flex items-center justify-center'
+            : 'w-7 h-7 rounded-full text-zinc-300 font-medium flex items-center justify-center';
+
+          html += `
+          <button type="button" data-cal-day="${key}" class="apple-day-btn h-20 sm:h-24 p-1.5 sm:p-2 rounded-2xl border text-left flex flex-col justify-between ${surface} ${isSelected && !isToday ? 'ring-2 ring-white/80' : ''}">
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs font-mono ${numBadge}">${d}</span>
+              ${dotsHtml}
+            </div>
+            <div class="min-w-0">${pillHtml}</div>
+          </button>`;
+        }
+
+        const grid = document.getElementById('calendar-grid');
+        grid.innerHTML = html;
+        grid.querySelectorAll('[data-cal-day]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedCalDay = btn.dataset.calDay;
+            renderCalendar();
+          });
+        });
+
+        renderAgenda(activeDay, dayMap[activeDay], cap, cur);
+      }
+
+      function renderAgenda(dayKey, info, cap, cur) {
+        const [y, m, d] = dayKey.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        document.getElementById('cal-agenda-title').textContent =
+          dateObj.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+
+        const sumEl = document.getElementById('cal-agenda-summary');
+        const listEl = document.getElementById('cal-agenda-list');
+
+        if (!info || info.trades.length === 0) {
+          sumEl.innerHTML = `<span class="text-xs text-zinc-500">0 trade</span>`;
+          listEl.innerHTML = `
+            <div class="py-10 text-center rounded-2xl bg-zinc-950/50 border border-dashed border-zinc-800">
+              <p class="text-xs font-medium text-zinc-400">Aucun trade pour cette journée</p>
+              <button type="button" onclick="switchTab('trade')" class="mt-2.5 px-3 py-1.5 rounded-full bg-zinc-800 hover:bg-zinc-700 text-xs text-white font-medium">
+                + Ajouter un trade
+              </button>
+            </div>`;
+          return;
+        }
+
+        const dayPct = (info.pnl / cap) * 100;
+        const dayCol = info.pnl > 0 ? 'text-emerald-400' : info.pnl < 0 ? 'text-rose-400' : 'text-zinc-300';
+        sumEl.innerHTML = `
+          <div class="text-sm font-bold ${dayCol}">${fmtMoney(info.pnl, cur, true)}</div>
+          <div class="text-[10px] ${dayCol}">${fmtPct(dayPct)}</div>`;
+
+        listEl.innerHTML = info.trades.map((t) => {
+          const acc = getAccount(t.accountId);
+          const pnl = Number(t.pnl) || 0;
+          const pct = (pnl / (Number(acc.size) || 1)) * 100;
+          const barCol = pnl > 0 ? 'bg-emerald-500' : pnl < 0 ? 'bg-rose-500' : 'bg-zinc-500';
+          const textCol = pnl > 0 ? 'text-emerald-400' : pnl < 0 ? 'text-rose-400' : 'text-zinc-400';
+          return `
+          <div class="relative pl-4 pr-3.5 py-3 rounded-2xl bg-zinc-950/75 border border-zinc-800/80 overflow-hidden">
+            <span class="absolute left-0 top-2 bottom-2 w-1 rounded-full ${barCol}"></span>
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-sm font-bold text-white">${esc(t.asset)}</span>
+                  <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded-full ${t.direction === 'LONG' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'}">${t.direction === 'LONG' ? 'ACHAT' : 'VENTE'}</span>
+                </div>
+                <div class="text-[11px] text-zinc-400 mt-0.5 font-mono">${esc(t.time)} · ${esc(acc.name)} · R:R 1:${t.rr}</div>
+              </div>
+              <div class="text-right font-mono shrink-0">
+                <div class="text-xs font-bold ${textCol}">${fmtMoney(pnl, acc.currency, true)}</div>
+                <div class="text-[10px] ${textCol}">${fmtPct(pct)}</div>
+              </div>
+            </div>
+            ${(t.confirmations && t.confirmations.length) ? `
+              <div class="mt-2 flex flex-wrap gap-1">
+                ${t.confirmations.map((c) => `<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">${esc(c)}</span>`).join('')}
+              </div>` : ''}
+            ${t.notes ? `<p class="mt-2 text-[11px] text-zinc-400 italic">"${esc(t.notes)}"</p>` : ''}
+          </div>`;
+        }).join('');
+      }
+
+      // ---- JOURNAL ----
+      function renderJournal() {
+        const assetQ = document.getElementById('filter-asset').value.trim().toUpperCase();
+        const dirF = document.getElementById('filter-direction').value;
+        const stF = document.getElementById('filter-status').value;
+
+        const rows = getFilteredTrades().filter((t) => {
+          if (assetQ && !t.asset.toUpperCase().includes(assetQ)) return false;
+          if (dirF !== 'ALL' && t.direction !== dirF) return false;
+          if (stF !== 'ALL' && t.status !== stF) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('journal-tbody');
+        const empty = document.getElementById('journal-empty');
+        if (rows.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        tbody.innerHTML = rows.map((t) => {
+          const acc = getAccount(t.accountId);
+          const pnl = Number(t.pnl) || 0;
+          const pct = (pnl / (Number(acc.size) || 1)) * 100;
+          const pnlCls = pnl > 0 ? 'text-emerald-400' : pnl < 0 ? 'text-rose-400' : 'text-zinc-400';
+          return `
+          <tr class="hover:bg-zinc-950/50 transition-colors">
+            <td class="py-3 px-4 font-mono whitespace-nowrap">
+              <div class="text-zinc-200">${esc(t.date.split('-').reverse().join('/'))}</div>
+              <div class="text-[10px] text-zinc-500">${esc(t.time)}</div>
+            </td>
+            <td class="py-3 px-4 text-zinc-300 whitespace-nowrap">${esc(acc.name)}</td>
+            <td class="py-3 px-4 font-mono font-bold text-white whitespace-nowrap">${esc(t.asset)}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${t.direction === 'LONG' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'}">${t.direction === 'LONG' ? '▲ Achat' : '▼ Vente'}</span>
+            </td>
+            <td class="py-3 px-4 font-mono text-zinc-300 whitespace-nowrap">${fmtMoney(t.slMoney, acc.currency)} <span class="text-zinc-500">/ ${t.slPips}p</span></td>
+            <td class="py-3 px-4 font-mono text-blue-400 whitespace-nowrap">1:${t.rr}</td>
+            <td class="py-3 px-4 max-w-[240px]">
+              <div class="flex flex-wrap gap-1">
+                ${(t.confirmations || []).slice(0, 3).map((cf) => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-950 border border-zinc-800 text-zinc-400 truncate max-w-[160px]" title="${esc(cf)}">${esc(cf)}</span>`).join('')}
+                ${(t.confirmations || []).length > 3 ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300">+${t.confirmations.length - 3}</span>` : ''}
+              </div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <select data-row-status="${esc(t.id)}" class="px-2 py-1 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] text-white outline-none cursor-pointer">
+                <option value="OPEN" ${t.status === 'OPEN' ? 'selected' : ''}>En cours</option>
+                <option value="WIN" ${t.status === 'WIN' ? 'selected' : ''}>Gain</option>
+                <option value="LOSS" ${t.status === 'LOSS' ? 'selected' : ''}>Perte</option>
+                <option value="BE" ${t.status === 'BE' ? 'selected' : ''}>Breakeven</option>
+              </select>
+            </td>
+            <td class="py-3 px-4 font-mono text-right whitespace-nowrap">
+              <div class="font-bold ${pnlCls}">${fmtMoney(pnl, acc.currency, true)}</div>
+              <div class="text-[10px] ${pnlCls}">${fmtPct(pct)}</div>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <button type="button" data-del-trade="${esc(t.id)}" class="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10" title="Supprimer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+              </button>
+            </td>
+          </tr>`;
+        }).join('');
+
+        tbody.querySelectorAll('[data-row-status]').forEach((sel) => {
+          sel.addEventListener('change', async (e) => {
+            const tr = trades.find((x) => x.id === e.target.dataset.rowStatus);
+            if (!tr) return;
+            tr.status = e.target.value;
+            if (tr.status === 'WIN') tr.pnl = Number(tr.slMoney) * Number(tr.rr);
+            else if (tr.status === 'LOSS') tr.pnl = -Number(tr.slMoney);
+            else tr.pnl = 0;
+            await saveAll();
+            renderJournal();
+            toast('Statut du trade mis à jour !', 'info');
+          });
+        });
+
+        tbody.querySelectorAll('[data-del-trade]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            trades = trades.filter((x) => x.id !== btn.dataset.delTrade);
+            await saveAll();
+            syncAccountSelectors();
+            renderJournal();
+            toast('Trade supprimé.', 'info');
+          });
+        });
+      }
+
+      // ---- EXPORT CSV & JSON ----
+      function exportCSV() {
+        const rows = getFilteredTrades();
+        if (rows.length === 0) return toast('Aucun trade à exporter.', 'error');
+        const header = ['Date', 'Heure', 'Compte', 'Actif', 'Sens', 'SL_Argent', 'SL_Pips', 'RR', 'Statut', 'PnL', 'Confirmations', 'Notes'];
+        const csv = '\uFEFF' + [header.join(';')].concat(rows.map((t) => [
+          t.date, t.time, getAccount(t.accountId).name, t.asset, t.direction, t.slMoney, t.slPips, t.rr, t.status, t.pnl,
+          `"${(t.confirmations || []).join(' | ').replace(/"/g, '""')}"`,
+          `"${(t.notes || '').replace(/"/g, '""')}"`
+        ].join(';'))).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `tradecheck-journal-${todayStr()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast('Export CSV téléchargé !', 'success');
+      }
+
+      function exportJSON() {
+        const blob = new Blob([JSON.stringify(getStateSnapshot(), null, 2)], { type: 'application/json;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `tradecheck-backup-${todayStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        toast('Sauvegarde JSON téléchargée !', 'success');
+      }
+
+      function handleImportJSON(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          try {
+            const data = JSON.parse(ev.target.result);
+            if (!Array.isArray(data.accounts) || !Array.isArray(data.trades) || !Array.isArray(data.checklist)) {
+              return toast('Fichier JSON invalide.', 'error');
+            }
+            applyState(data);
+            checkedIds.clear();
+            await saveAll();
+            syncAccountSelectors();
+            renderChecklist();
+            renderCalendar();
+            renderJournal();
+            renderStats();
+            renderAccounts();
+            renderManageChecklist();
+            toast(`Restauration réussie (${trades.length} trade(s), ${accounts.length} compte(s)) !`, 'success');
+          } catch (err) {
+            toast('Erreur lors de la lecture du fichier JSON.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // ---- STATISTIQUES ----
+      function renderStats() {
+        const list = getFilteredTrades();
+        const cap = getRefCapital();
+        const cur = getRefCurrency();
+
+        const wins = list.filter((t) => t.status === 'WIN');
+        const losses = list.filter((t) => t.status === 'LOSS');
+        const bes = list.filter((t) => t.status === 'BE');
+        const wr = wins.length + losses.length > 0 ? Math.round((wins.length / (wins.length + losses.length)) * 100) : 0;
+
+        const grossWin = wins.reduce((s, t) => s + Math.max(0, Number(t.pnl) || 0), 0);
+        const grossLoss = Math.abs(losses.reduce((s, t) => s + Math.min(0, Number(t.pnl) || 0), 0));
+        const pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : grossWin > 0 ? '∞' : '0.00';
+
+        const totalPnl = list.reduce((s, t) => s + (Number(t.pnl) || 0), 0);
+        const avgRR = list.length > 0 ? list.reduce((s, t) => s + Number(t.rr || 0), 0) / list.length : 0;
+
+        document.getElementById('stat-count').textContent = list.length;
+        document.getElementById('stat-breakdown').textContent = `${wins.length} Gain · ${losses.length} Perte · ${bes.length} BE`;
+        document.getElementById('stat-winrate').textContent = `${wr}%`;
+        document.getElementById('stat-pf').textContent = pf;
+        const pnlEl = document.getElementById('stat-pnl');
+        pnlEl.textContent = fmtMoney(totalPnl, cur, true);
+        pnlEl.className = `mt-2 font-mono text-2xl font-bold ${totalPnl > 0 ? 'text-emerald-400' : totalPnl < 0 ? 'text-rose-400' : 'text-white'}`;
+        document.getElementById('stat-pnl-pct').textContent = fmtPct((totalPnl / cap) * 100);
+        document.getElementById('stat-rr').textContent = `1 : ${avgRR.toFixed(1)}`;
+
+        const topEl = document.getElementById('stat-top-confirmations');
+        const map = {};
+        list.forEach((t) => {
+          if (t.status !== 'WIN' && t.status !== 'LOSS') return;
+          (t.confirmations || []).forEach((c) => {
+            if (!map[c]) map[c] = { win: 0, total: 0, pnl: 0 };
+            map[c].total += 1;
+            map[c].pnl += Number(t.pnl) || 0;
+            if (t.status === 'WIN') map[c].win += 1;
+          });
+        });
+        const sorted = Object.entries(map).map(([label, d]) => ({
+          label, win: d.win, total: d.total, pnl: d.pnl, wr: Math.round((d.win / d.total) * 100)
+        })).sort((a, b) => b.pnl - a.pnl || b.wr - a.wr);
+
+        if (sorted.length === 0) {
+          topEl.innerHTML = `<p class="text-xs text-zinc-500 italic">Clôturez des trades (Gain/Perte) pour voir vos confirmations les plus rentables.</p>`;
+        } else {
+          topEl.innerHTML = sorted.map((item) => `
+            <div>
+              <div class="flex justify-between text-xs mb-1 gap-2">
+                <span class="text-zinc-200 truncate">${esc(item.label)}</span>
+                <span class="font-mono shrink-0 ${item.wr >= 50 ? 'text-emerald-400' : 'text-rose-400'}">${item.wr}% WR · ${fmtMoney(item.pnl, cur, true)}</span>
+              </div>
+              <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden">
+                <div class="h-full ${item.wr >= 50 ? 'bg-emerald-500' : 'bg-rose-500'} rounded-full" style="width:${item.wr}%"></div>
+              </div>
+            </div>`).join('');
+        }
+
+        const dirEl = document.getElementById('stat-directions');
+        const card = (title, items, col, barCol) => {
+          const w = items.filter((x) => x.status === 'WIN').length;
+          const l = items.filter((x) => x.status === 'LOSS').length;
+          const rate = w + l > 0 ? Math.round((w / (w + l)) * 100) : 0;
+          return `
+          <div class="p-3.5 rounded-xl bg-zinc-950/70 border border-zinc-800">
+            <div class="flex justify-between text-xs mb-2">
+              <span class="font-semibold ${col}">${title}</span>
+              <span class="font-mono text-zinc-300">${items.length} trades · ${rate}% WR</span>
+            </div>
+            <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+              <div class="h-full ${barCol} rounded-full" style="width:${rate}%"></div>
+            </div>
+          </div>`;
+        };
+        dirEl.innerHTML =
+          card('▲ Achat', list.filter((t) => t.direction === 'LONG'), 'text-emerald-400', 'bg-emerald-500') +
+          card('▼ Vente', list.filter((t) => t.direction === 'SHORT'), 'text-rose-400', 'bg-rose-500');
+      }
+
+      // ---- PARAMÈTRES ----
+      function renderAccounts() {
+        const list = document.getElementById('accounts-list');
+        list.innerHTML = accounts.map((a) => {
+          const accTrades = trades.filter((t) => t.accountId === a.id);
+          const pnl = accTrades.reduce((s, t) => s + (Number(t.pnl) || 0), 0);
+          return `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-zinc-950/70 border border-zinc-800">
+            <div>
+              <div class="font-semibold text-sm text-white">${esc(a.name)}</div>
+              <div class="mt-0.5 flex flex-wrap gap-3 text-[11px] font-mono text-zinc-400">
+                <span>Capital : <strong class="text-zinc-200">${fmtMoney(a.size, a.currency)}</strong></span>
+                <span>Trades : ${accTrades.length}</span>
+                <span class="${pnl > 0 ? 'text-emerald-400' : pnl < 0 ? 'text-rose-400' : 'text-zinc-400'}">P&amp;L : ${fmtMoney(pnl, a.currency, true)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-edit-acc="${esc(a.id)}" class="px-2.5 py-1 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200">Modifier</button>
+              ${accounts.length > 1 ? `<button type="button" data-del-acc="${esc(a.id)}" class="px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-xs text-rose-400 border border-rose-500/20">Supprimer</button>` : ''}
+            </div>
+          </div>`;
+        }).join('');
+
+        list.querySelectorAll('[data-edit-acc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const a = getAccount(btn.dataset.editAcc);
+            document.getElementById('edit-acc-id').value = a.id;
+            document.getElementById('acc-name').value = a.name;
+            document.getElementById('acc-size').value = a.size;
+            document.getElementById('acc-currency').value = a.currency;
+            document.getElementById('account-form-label').textContent = `Modifier "${a.name}"`;
+            document.getElementById('acc-submit-btn').textContent = 'Sauver';
+            document.getElementById('acc-cancel-edit').classList.remove('hidden');
+          });
+        });
+
+        list.querySelectorAll('[data-del-acc]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.delAcc;
+            accounts = accounts.filter((a) => a.id !== id);
+            trades.forEach((t) => { if (t.accountId === id) t.accountId = accounts[0].id; });
+            if (globalFilter === id) globalFilter = 'ALL';
+            await saveAll();
+            syncAccountSelectors();
+            renderAccounts();
+            toast('Compte supprimé.', 'info');
+          });
+        });
+      }
+
+      function renderManageChecklist() {
+        const list = document.getElementById('manage-conf-list');
+        list.innerHTML = checklist.map((c) => `
+          <div class="flex items-center gap-2 p-2.5 rounded-xl bg-zinc-950/70 border border-zinc-800">
+            <input type="text" data-edit-label="${esc(c.id)}" value="${esc(c.label)}" class="flex-1 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-white outline-none focus:border-emerald-500" />
+            <input type="text" data-edit-tag="${esc(c.id)}" value="${esc(c.tag || '')}" placeholder="Tag" class="w-20 px-2 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs text-zinc-300 outline-none focus:border-emerald-500" />
+            <button type="button" data-del-conf="${esc(c.id)}" class="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-rose-500/10" title="Supprimer">✕</button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-edit-label]').forEach((inp) => {
+          inp.addEventListener('change', async (e) => {
+            const item = checklist.find((c) => c.id === e.target.dataset.editLabel);
+            if (item && e.target.value.trim()) { item.label = e.target.value.trim(); await saveAll(); renderChecklist(); }
+          });
+        });
+        list.querySelectorAll('[data-edit-tag]').forEach((inp) => {
+          inp.addEventListener('change', async (e) => {
+            const item = checklist.find((c) => c.id === e.target.dataset.editTag);
+            if (item) { item.tag = e.target.value.trim(); await saveAll(); renderChecklist(); }
+          });
+        });
+        list.querySelectorAll('[data-del-conf]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.delConf;
+            checklist = checklist.filter((c) => c.id !== id);
+            checkedIds.delete(id);
+            await saveAll();
+            renderManageChecklist();
+            renderChecklist();
+            toast('Confirmation supprimée.', 'info');
+          });
+        });
+      }
+
+      // ---- ÉVÉNEMENTS ----
+      function bindEvents() {
+        document.querySelectorAll('.nav-tab').forEach((b) => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+        document.getElementById('global-account-filter').addEventListener('change', async (e) => {
+          globalFilter = e.target.value;
+          await saveAll();
+          syncAccountSelectors();
+          renderCalendar();
+          renderJournal();
+          renderStats();
+        });
+
+        document.getElementById('input-account').addEventListener('change', updateFormCalculations);
+        document.getElementById('input-sl-money').addEventListener('input', () => { updateFormCalculations(); prefillPnLByStatus(); });
+        document.getElementById('input-rr').addEventListener('input', () => { updateFormCalculations(); prefillPnLByStatus(); });
+        document.getElementById('input-status').addEventListener('change', prefillPnLByStatus);
+
+        document.querySelectorAll('.asset-quick').forEach((b) => b.addEventListener('click', () => {
+          document.getElementById('input-asset').value = b.dataset.asset;
+        }));
+        document.querySelectorAll('.rr-quick').forEach((b) => b.addEventListener('click', () => {
+          document.getElementById('input-rr').value = b.dataset.rr;
+          updateFormCalculations();
+          prefillPnLByStatus();
+        }));
+
+        const setDir = (dir) => {
+          document.getElementById('input-direction').value = dir;
+          document.getElementById('btn-dir-long').className = dir === 'LONG'
+            ? 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-emerald-500/15 border-emerald-500 text-emerald-400'
+            : 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-zinc-950 border-zinc-800 text-zinc-400';
+          document.getElementById('btn-dir-short').className = dir === 'SHORT'
+            ? 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-rose-500/15 border-rose-500 text-rose-400'
+            : 'flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl font-semibold text-sm border transition-all bg-zinc-950 border-zinc-800 text-zinc-400';
+        };
+        document.getElementById('btn-dir-long').addEventListener('click', () => setDir('LONG'));
+        document.getElementById('btn-dir-short').addEventListener('click', () => setDir('SHORT'));
+
+        document.getElementById('btn-check-all').addEventListener('click', () => { checklist.forEach((c) => checkedIds.add(c.id)); renderChecklist(); });
+        document.getElementById('btn-uncheck-all').addEventListener('click', () => { checkedIds.clear(); renderChecklist(); });
+
+        document.getElementById('trade-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const slMoney = parseFloat(document.getElementById('input-sl-money').value) || 0;
+          const rr = parseFloat(document.getElementById('input-rr').value) || 0;
+          const status = document.getElementById('input-status').value;
+          const pnlInput = document.getElementById('input-pnl').value;
+          const pnl = pnlInput !== '' ? parseFloat(pnlInput) : (status === 'WIN' ? slMoney * rr : status === 'LOSS' ? -slMoney : 0);
+
+          const trade = {
+            id: 'tr_' + Date.now(),
+            accountId: document.getElementById('input-account').value,
+            asset: document.getElementById('input-asset').value.trim().toUpperCase(),
+            direction: document.getElementById('input-direction').value,
+            date: document.getElementById('input-date').value,
+            time: document.getElementById('input-time').value,
+            slMoney,
+            slPips: parseFloat(document.getElementById('input-sl-pips').value) || 0,
+            rr,
+            status,
+            pnl,
+            confirmations: checklist.filter((c) => checkedIds.has(c.id)).map((c) => c.label),
+            notes: document.getElementById('input-notes').value.trim(),
+          };
+
+          trades.unshift(trade);
+          await saveAll();
+          syncAccountSelectors();
+          checkedIds.clear();
+          renderChecklist();
+          document.getElementById('input-notes').value = '';
+          document.getElementById('input-pnl').value = '';
+          document.getElementById('input-status').value = 'OPEN';
+          toast(`Trade ${trade.asset} enregistré sur ${getAccount(trade.accountId).name} !`);
+        });
+
+        document.getElementById('cal-prev-month').addEventListener('click', () => { calDate.setMonth(calDate.getMonth() - 1); renderCalendar(); });
+        document.getElementById('cal-next-month').addEventListener('click', () => { calDate.setMonth(calDate.getMonth() + 1); renderCalendar(); });
+        document.getElementById('cal-today-btn').addEventListener('click', () => { calDate = new Date(); selectedCalDay = todayStr(); renderCalendar(); });
+
+        ['filter-asset', 'filter-direction', 'filter-status'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', renderJournal);
+          document.getElementById(id).addEventListener('change', renderJournal);
+        });
+        document.getElementById('btn-export-csv').addEventListener('click', exportCSV);
+
+        document.getElementById('btn-export-json').addEventListener('click', exportJSON);
+        document.getElementById('btn-import-json').addEventListener('click', () => document.getElementById('input-import-json').click());
+        document.getElementById('input-import-json').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleImportJSON(file);
+          e.target.value = '';
+        });
+
+        document.getElementById('account-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const editId = document.getElementById('edit-acc-id').value;
+          const name = document.getElementById('acc-name').value.trim();
+          const size = parseFloat(document.getElementById('acc-size').value);
+          const currency = document.getElementById('acc-currency').value;
+          if (!name || isNaN(size) || size <= 0) return;
+
+          if (editId) {
+            const acc = accounts.find((a) => a.id === editId);
+            if (acc) { acc.name = name; acc.size = size; acc.currency = currency; }
+            toast('Compte mis à jour !');
+          } else {
+            accounts.push({ id: 'acc_' + Date.now(), name, size, currency });
+            toast(`Compte "${name}" créé !`);
+          }
+          document.getElementById('edit-acc-id').value = '';
+          document.getElementById('account-form-label').textContent = 'Nouveau compte';
+          document.getElementById('acc-submit-btn').textContent = 'Créer';
+          document.getElementById('acc-cancel-edit').classList.add('hidden');
+          e.target.reset();
+          await saveAll();
+          syncAccountSelectors();
+          renderAccounts();
+        });
+
+        document.getElementById('acc-cancel-edit').addEventListener('click', () => {
+          document.getElementById('edit-acc-id').value = '';
+          document.getElementById('account-form').reset();
+          document.getElementById('account-form-label').textContent = 'Nouveau compte';
+          document.getElementById('acc-submit-btn').textContent = 'Créer';
+          document.getElementById('acc-cancel-edit').classList.add('hidden');
+        });
+
+        document.getElementById('add-conf-form').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const lbl = document.getElementById('new-conf-label').value.trim();
+          const tag = document.getElementById('new-conf-tag').value.trim();
+          if (!lbl) return;
+          checklist.push({ id: 'c_' + Date.now(), label: lbl, tag });
+          await saveAll();
+          e.target.reset();
+          renderManageChecklist();
+          renderChecklist();
+          toast('Confirmation ajoutée !');
+        });
+
+        document.getElementById('btn-reset-checklist').addEventListener('click', async () => {
+          checklist = DEFAULT_CHECKLIST.map((c) => ({ ...c }));
+          checkedIds.clear();
+          await saveAll();
+          renderManageChecklist();
+          renderChecklist();
+          toast('Checklist rétablie par défaut.', 'info');
+        });
+
+        document.getElementById('btn-load-demo').addEventListener('click', async () => {
+          applyState(buildDemoState());
+          checkedIds.clear();
+          await saveAll();
+          syncAccountSelectors();
+          renderAccounts();
+          renderManageChecklist();
+          renderChecklist();
+          toast('Données de démonstration rechargées !');
+        });
+
+        document.getElementById('btn-reset-all').addEventListener('click', async () => {
+          accounts = [{ id: 'acc_default', name: 'Compte Principal', size: 10000, currency: '$' }];
+          trades = [];
+          checklist = DEFAULT_CHECKLIST.map((c) => ({ ...c }));
+          checkedIds.clear();
+          globalFilter = 'ALL';
+          await saveAll();
+          syncAccountSelectors();
+          renderAccounts();
+          renderManageChecklist();
+          renderChecklist();
+          toast('Toutes les données ont été effacées.', 'info');
+        });
+      }
+
+      // ---- DÉMARRAGE ----
+      (async function init() {
+        await loadInitialState();
+        document.getElementById('input-date').value = todayStr();
+        document.getElementById('input-time').value = nowTimeStr();
+        syncAccountSelectors();
+        renderChecklist();
+        bindEvents();
+      })();
+    })();
+  </script>
+</body>
+</html>
